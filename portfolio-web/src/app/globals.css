@@ -11,9 +11,6 @@
   color-scheme: dark;
 
   --bg: #07090c;
-  --orb-1: oklch(0.55 0.15 160 / 0.55);
-  --orb-2: oklch(0.45 0.17 275 / 0.5);
-  --orb-3: oklch(0.55 0.12 215 / 0.4);
 
   --fg: #eef2ef;
   --fg-2: rgb(238 242 239 / 0.74);
@@ -47,9 +44,6 @@
   color-scheme: light;
 
   --bg: #eceff2;
-  --orb-1: oklch(0.85 0.1 160 / 0.7);
-  --orb-2: oklch(0.82 0.09 270 / 0.65);
-  --orb-3: oklch(0.86 0.08 215 / 0.6);
 
   --fg: #0d1512;
   --fg-2: rgb(13 21 18 / 0.76);
@@ -161,54 +155,6 @@ a {
 }
 .skip-link:focus {
   top: 16px;
-}
-
-/* ============================================================================
-   BACKGROUND — three drifting colour orbs; the glass blurs whatever is behind.
-   ============================================================================ */
-
-.bg-orbs {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background: var(--bg);
-}
-.orb {
-  position: absolute;
-  width: 62vmax;
-  height: 62vmax;
-  border-radius: 50%;
-  will-change: transform;
-}
-.orb-1 {
-  top: -22vmax;
-  left: -16vmax;
-  background: radial-gradient(closest-side, var(--orb-1), transparent);
-  animation: drift-a 26s ease-in-out infinite alternate;
-}
-.orb-2 {
-  right: -24vmax;
-  top: 18vmax;
-  background: radial-gradient(closest-side, var(--orb-2), transparent);
-  animation: drift-b 32s ease-in-out infinite alternate;
-}
-.orb-3 {
-  bottom: -30vmax;
-  left: 22vw;
-  background: radial-gradient(closest-side, var(--orb-3), transparent);
-  animation: drift-a 38s ease-in-out infinite alternate-reverse;
-}
-@keyframes drift-a {
-  to {
-    transform: translate3d(9vmax, 7vmax, 0) scale(1.12);
-  }
-}
-@keyframes drift-b {
-  to {
-    transform: translate3d(-10vmax, -6vmax, 0) scale(0.92);
-  }
 }
 
 main,
@@ -1895,7 +1841,7 @@ html .hero-elias .ea-hero {
   --font-ea-sans: var(--font-body);
   --font-ea-mono: var(--font-mono);
 }
-/* Let the orbs show through; the page colour is still used for text on ink. */
+/* Transparent so the body background shows; the page colour is still used for text on ink. */
 html .hero-elias [data-slot="elias"].bg-ea-page,
 html .hero-elias .ea-hero.bg-ea-page {
   background: transparent;

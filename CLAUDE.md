@@ -26,7 +26,8 @@ bun run build && bun run start
 - **Glass system** lives in `src/app/globals.css`: `.glass`, `.spot` (cursor
   sheen, fed by `<Spotlight/>`), `.lift`, `.chip`, `.btn`, `.more`. Colours are
   CSS variables; light theme overrides them under `[data-theme="light"]`.
-  Do not hardcode colours in components.
+  Do not hardcode colours in components. Background is flat `var(--bg)` on
+  `body` (the drifting "aura" gradient orbs were removed on request).
 - **Dialogs are native `<dialog>`** via `GlassDialog` + `openDialog(id)`;
   content stays in server-rendered HTML even while closed (SEO). Children must
   render an element with `id={`${id}-title`}`.
