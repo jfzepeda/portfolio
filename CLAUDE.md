@@ -26,7 +26,8 @@ bun run build && bun run start
 - **Glass system** lives in `src/app/globals.css`: `.glass`, `.spot` (cursor
   sheen, fed by `<Spotlight/>`), `.lift`, `.chip`, `.btn`, `.more`. Colours are
   CSS variables; light theme overrides them under `[data-theme="light"]`.
-  Do not hardcode colours in components.
+  Do not hardcode colours in components. Background is flat `var(--bg)` on
+  `body` (the drifting "aura" gradient orbs were removed on request).
 - **Dialogs are native `<dialog>`** via `GlassDialog` + `openDialog(id)`;
   content stays in server-rendered HTML even while closed (SEO). Children must
   render an element with `id={`${id}-title`}`.
@@ -38,6 +39,26 @@ bun run build && bun run start
 - Theme/mode/lang are restored pre-hydration by `mode-script.tsx` /
   `lang-script.tsx` (keys `jfz:theme`, `jfz:mode`, `jfz:lang`).
 - No UI library dependencies on purpose; keep it that way unless asked.
+  Exception (asked for): `motion` + `lucide-react`, used only by the hero block.
+
+### Hero (Elias editorial block)
+
+- `src/components/ui/elias-author-hero.tsx` is a third-party block (shadcn-style
+  `components/ui/` path, `@/*` → `src/*`). It carries its own CSS in a `<style>`
+  string. Local patches are listed in its header (`nav` prop, `name.full`, no
+  hardcoded `id="top"`, root is a `<div>`, `data-portrait`). Keep them on update.
+- `src/components/hero.tsx` feeds it: name lines `Juan`/`Zepeda` (the
+  composition is sized for ~4/6-letter lines in Inter 900 — longer lines
+  overflow), first 4 `featuredProjects` as "books", bilingual note copy.
+- Theming: `globals.css` → "HERO — Elias" maps `--color-ea-*`/`--font-ea-*` to
+  site tokens (`html` prefix beats the block's `<style>`). Never edit colours in
+  the block; map them there. Inter 900 is loaded in `layout.tsx` for the name.
+- 100svh: the wide composition (`≥1024px` and aspect `≥5/4`) fills the screen;
+  the stacked layout hides the letter and the book (book returns at
+  `≥640px` × `≥860px` portrait). No portrait image yet — pass `portrait` (a
+  transparent cut-out, cropped at the waist) and drop the `data-portrait="0"`
+  overrides if one is added.
+- `dotted-surface.tsx` (and the `three` dep) is no longer rendered.
 
 ### Verifying UI changes
 

@@ -92,9 +92,11 @@ const SCHEMA = {
   sameAs: [profile.social.github, profile.social.linkedin].filter(Boolean),
 };
 
-// Locked Mono-led pairing — only the two fonts in active use are loaded.
+// Locked Mono-led pairing, plus Inter 900 for the hero name only (the Elias
+// composition is measured on Inter Black metrics).
 const FONTS_HREF =
   "https://fonts.googleapis.com/css2?" +
+  "family=Inter:wght@900&" +
   "family=Space+Grotesk:wght@400;500;600;700&" +
   "family=JetBrains+Mono:wght@400;500&" +
   "display=swap";

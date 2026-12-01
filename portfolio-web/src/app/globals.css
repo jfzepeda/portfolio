@@ -11,9 +11,6 @@
   color-scheme: dark;
 
   --bg: #07090c;
-  --orb-1: oklch(0.55 0.15 160 / 0.55);
-  --orb-2: oklch(0.45 0.17 275 / 0.5);
-  --orb-3: oklch(0.55 0.12 215 / 0.4);
 
   --fg: #eef2ef;
   --fg-2: rgb(238 242 239 / 0.74);
@@ -47,9 +44,6 @@
   color-scheme: light;
 
   --bg: #eceff2;
-  --orb-1: oklch(0.85 0.1 160 / 0.7);
-  --orb-2: oklch(0.82 0.09 270 / 0.65);
-  --orb-3: oklch(0.86 0.08 215 / 0.6);
 
   --fg: #0d1512;
   --fg-2: rgb(13 21 18 / 0.76);
@@ -161,54 +155,6 @@ a {
 }
 .skip-link:focus {
   top: 16px;
-}
-
-/* ============================================================================
-   BACKGROUND — three drifting colour orbs; the glass blurs whatever is behind.
-   ============================================================================ */
-
-.bg-orbs {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background: var(--bg);
-}
-.orb {
-  position: absolute;
-  width: 62vmax;
-  height: 62vmax;
-  border-radius: 50%;
-  will-change: transform;
-}
-.orb-1 {
-  top: -22vmax;
-  left: -16vmax;
-  background: radial-gradient(closest-side, var(--orb-1), transparent);
-  animation: drift-a 26s ease-in-out infinite alternate;
-}
-.orb-2 {
-  right: -24vmax;
-  top: 18vmax;
-  background: radial-gradient(closest-side, var(--orb-2), transparent);
-  animation: drift-b 32s ease-in-out infinite alternate;
-}
-.orb-3 {
-  bottom: -30vmax;
-  left: 22vw;
-  background: radial-gradient(closest-side, var(--orb-3), transparent);
-  animation: drift-a 38s ease-in-out infinite alternate-reverse;
-}
-@keyframes drift-a {
-  to {
-    transform: translate3d(9vmax, 7vmax, 0) scale(1.12);
-  }
-}
-@keyframes drift-b {
-  to {
-    transform: translate3d(-10vmax, -6vmax, 0) scale(0.92);
-  }
 }
 
 main,
@@ -677,18 +623,6 @@ footer {
   border-radius: 50%;
   background: var(--accent);
   animation: pulse 2.6s ease-in-out infinite;
-}
-.hero h1 {
-  margin-top: clamp(16px, 3svh, 28px);
-  font: 600 clamp(46px, 8.6vw, 124px) / 0.94 var(--font-display);
-  letter-spacing: -0.045em;
-}
-.hero h1 span {
-  display: block;
-  background: linear-gradient(100deg, var(--accent), var(--fg) 85%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 .hero-role {
   margin-top: clamp(12px, 2svh, 20px);
@@ -1889,3 +1823,107 @@ footer {
     filter: none;
   }
 }
+
+/* ============================================================================
+   HERO — Elias editorial block (src/components/ui/elias-author-hero.tsx)
+   The block ships its own palette; here its tokens are mapped onto the site
+   theme so dark/light keep working. `html` prefix beats the block's <style>.
+   ============================================================================ */
+
+html .hero-elias [data-slot="elias"],
+html .hero-elias .ea-hero {
+  --color-ea-page: var(--bg);
+  --color-ea-ink: var(--fg);
+  --color-ea-muted: var(--fg-3);
+  --color-ea-accent: var(--accent);
+  --color-ea-paper: color-mix(in oklab, var(--fg) 7%, var(--bg));
+  --font-ea-display: "Inter", var(--font-display);
+  --font-ea-sans: var(--font-body);
+  --font-ea-mono: var(--font-mono);
+}
+/* Transparent so the body background shows; the page colour is still used for text on ink. */
+html .hero-elias [data-slot="elias"].bg-ea-page,
+html .hero-elias .ea-hero.bg-ea-page {
+  background: transparent;
+}
+.hero-elias {
+  padding-bottom: clamp(24px, 4svh, 40px);
+}
+.hero-elias [data-slot="elias"] {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+/* .screen already pads and caps the width: no second gutter, fill the screen. */
+html .hero-elias .ea-hero {
+  --ea-gutter: 0px;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+}
+/* The paper sheet stays light in both themes, so its type is fixed dark. */
+.hero-elias .ea-letter-sheet {
+  --color-ea-ink: #171412;
+  --color-ea-muted: #77716e;
+}
+
+/* Project names are longer than book titles: smaller cover type. */
+.hero-elias .ea-book-title {
+  font-size: 5.6cqh;
+  overflow-wrap: anywhere;
+}
+
+/* No portrait: the letter moves left into the space the cut-out would take. */
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  /* Built-in navbar is off, so the stage is the only row and must fill it. */
+  .hero-elias .ea-hero {
+    grid-template-rows: 1fr;
+  }
+  .hero-elias .ea-hero[data-portrait="0"] .ea-pad {
+    left: calc(330 * var(--ea-u));
+    width: calc(100% - 330 * var(--ea-u));
+  }
+  .hero-elias .ea-hero[data-portrait="0"] .ea-pad-inner {
+    padding-left: calc(18 * var(--ea-u));
+    max-width: calc(760 * var(--ea-u));
+  }
+}
+
+/* Stacked layout (phones/tablets/portrait): must fit one 100svh screen. */
+@media not all and (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .hero-elias .ea-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero-elias .ea-stage {
+    padding-block: 0;
+  }
+  .hero-elias .ea-canvas {
+    row-gap: clamp(14px, 2.6svh, 28px);
+    grid-template-areas: "figure" "intro" "socials";
+  }
+  .hero-elias .ea-hero[data-portrait="0"] .ea-figure::after,
+  .hero-elias .ea-pad {
+    display: none;
+  }
+  .hero-elias .ea-intro-headline,
+  .hero-elias .ea-intro-rule {
+    margin-bottom: 14px;
+  }
+  .hero-elias .ea-intro-description {
+    max-width: 44ch;
+  }
+  .hero-elias .ea-book {
+    display: none;
+  }
+}
+@media (min-width: 640px) and (min-height: 860px) and (max-aspect-ratio: 5/4) {
+  .hero-elias .ea-canvas {
+    grid-template-areas: "figure figure" "intro book" "socials socials";
+  }
+  .hero-elias .ea-book {
+    display: block;
+  }
+}
+

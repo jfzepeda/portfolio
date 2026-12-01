@@ -1,134 +1,97 @@
 "use client";
 
-import { useState } from "react";
 import { Screen } from "./screen";
-import { Expand } from "./expand";
-import { Icon } from "./icons";
-import { DottedSurface } from "./dotted-surface";
-import { useProfile, useT, bi } from "@/lib/i18n";
-import { layer } from "@/lib/layer";
+import Elias, { type EliasBook } from "./ui/elias-author-hero";
+import { useFeaturedProjects, useProfile, useT, bi } from "@/lib/i18n";
 
-// Brand silhouettes drawn as CSS masks so colour follows the theme.
-const BRANDS = [
-  ["iOS · Apple", "apple"],
-  ["Swift", "swift"],
-  ["OpenAI", "openai"],
-  ["Anthropic Claude", "anthropic"],
-  ["TypeScript", "typescript"],
-  ["Next.js", "nextdotjs"],
-  ["React", "react"],
-  ["Node.js", "nodedotjs"],
-  ["PostgreSQL", "postgresql"],
-  ["WhatsApp API", "whatsapp"],
-  ["Shopify", "shopify"],
-  ["Vercel", "vercel"],
-] as const;
+// Cover illustrations are fixed artwork (data, not theme colours): one per slot.
+const COVERS: Pick<EliasBook, "art" | "colors">[] = [
+  { art: "sunrise", colors: { cover: "#f8dccb", type: "#171412", spine: "#ff9f80" } },
+  { art: "lamp", colors: { cover: "#d3e3d2", type: "#171412", spine: "#8fb59a" } },
+  { art: "path", colors: { cover: "#e2daf0", type: "#171412", spine: "#b4a6d8" } },
+  { art: "days", colors: { cover: "#d3e6f1", type: "#171412", spine: "#a3c8de" } },
+];
 
+// The book page is tiny: keep the first sentence/clause, capped.
+function short(text: string, max = 110) {
+  const first = text.split(/(?<=[.:—])\s+/)[0].replace(/[\s—:]+$/, "");
+  return first.length > max ? `${first.slice(0, max - 1).trimEnd()}…` : first;
+}
+
+// Editorial hero (Elias block): giant name, featured projects as hardcover
+// "books", and a self-typing note. The site keeps its own <Nav/>, so the
+// block's built-in navbar is off.
 export function Hero() {
   const t = useT();
   const profile = useProfile();
-  const [open, setOpen] = useState(false);
-  const [first, ...rest] = profile.pitch.split(/(?<=\.)\s+/);
-  const doubled = [...BRANDS, ...BRANDS];
+  const projects = useFeaturedProjects();
+  const [lead] = profile.pitch.split(/(?<=\.)\s+/);
+
+  const books: EliasBook[] = projects.slice(0, 4).map((p, i) => ({
+    ...COVERS[i % COVERS.length],
+    label: i === 0 ? t(bi("Flagship project", "Proyecto insignia")) : t(bi("Also built", "También construí")),
+    title: p.name,
+    coverLines: p.name.replace(/\s*\(.*\)/, "").split(/\s+/),
+    topics: p.stack.slice(0, 2),
+    chapter: t(bi("Case study", "Caso de estudio")),
+    chapterTitle: p.domain.split("—")[0].trim(),
+    text: short(p.tagline),
+  }));
 
   return (
-    <Screen id="top" className="hero" label="Hero">
-      <DottedSurface />
-      <div className="hero-grid">
-        <div>
-          <p className="status glass layer" style={layer(0)}>
-            <i aria-hidden />
-            {t(bi("Available · 2026", "Disponible · 2026"))}
-          </p>
-
-          <h1 className="layer" style={layer(1)}>
-            Juan Felipe
-            <span>Zepeda.</span>
-          </h1>
-
-          <p className="hero-role layer" style={layer(2)}>
-            {profile.role}
-          </p>
-
-          <p className="hero-pitch layer" style={layer(3)}>
-            {first}
-          </p>
-          <Expand id="hero-more" open={open}>
-            <div className="hero-more">
-              <p>{rest.join(" ")}</p>
-            </div>
-          </Expand>
-
-          <div className="cta-row layer" style={layer(4)}>
-            <a href="#work" className="btn btn-primary">
-              {t(bi("View work", "Ver proyectos"))}
-              <Icon name="arrow-right" className="arr" />
-            </a>
-            <a href="#contact" className="btn">
-              {t(bi("Contact", "Contacto"))}
-            </a>
-            <button
-              type="button"
-              className="more"
-              aria-expanded={open}
-              aria-controls="hero-more"
-              onClick={() => setOpen((v) => !v)}
-            >
-              <span className="plus">
-                <Icon name="plus" size={12} />
-              </span>
-              {open ? t(bi("Less", "Menos")) : t(bi("More", "Ver más"))}
-            </button>
-          </div>
-        </div>
-
-        <ul className="stats layer" style={layer(5)}>
-          {profile.credibility.map((c) => (
-            <li key={c.label} className="stat glass spot lift">
-              <b className="numerals">{c.value}</b>
-              <span>{c.label}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="marquee-wrap layer" style={layer(6)}>
-        <div
-          className="brand-marquee"
-          aria-label={t(
+    <Screen id="top" className="hero hero-elias" label="Hero">
+      <Elias
+        nav={false}
+        name={{ first: "Juan", last: "Zepeda", full: profile.name }}
+        intro={{
+          roles: t(bi(["AI Engineer", "Product", "iOS"], ["Ingeniero IA", "Producto", "iOS"])),
+          headline: t(
             bi(
-              "Tools and platforms I work with",
-              "Herramientas y plataformas con las que trabajo",
+              ["I ship complete", "platforms, not", "slide decks."],
+              ["Entrego plataformas", "completas, no", "presentaciones."],
             ),
-          )}
-        >
-          <div className="brand-marquee-track">
-            {doubled.map(([label, slug], i) => {
-              // Simple Icons dropped OpenAI, so it is served from /public.
-              const src =
-                slug === "openai"
-                  ? "/icons/openai.svg"
-                  : `https://cdn.simpleicons.org/${slug}`;
-              return (
-                <div
-                  key={`${slug}-${i}`}
-                  className="brand-cell"
-                  aria-hidden={i >= BRANDS.length || undefined}
-                >
-                  <span
-                    className="brand-mark"
-                    style={{
-                      WebkitMaskImage: `url(${src})`,
-                      maskImage: `url(${src})`,
-                    }}
-                  />
-                  <span className="brand-label">{label}</span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+          ),
+          description: lead,
+        }}
+        books={books}
+        bookCard={{
+          href: "#work",
+          open: t(bi("Open", "Abrir")),
+          close: t(bi("Close and show the next project", "Cerrar y ver el siguiente proyecto")),
+          folio: "01",
+        }}
+        letter={{
+          eyebrow: t(bi("A note to my next team", "Una nota a mi próximo equipo")),
+          greeting: t(bi("Dear next team,", "Querido próximo equipo:")),
+          stamp: t(bi("Sign & send", "Firmar y enviar")),
+          postmark: t(bi("Tomorrow", "Mañana")),
+          seal: "J",
+          sealing: t(bi("Sealed for tomorrow", "Sellada para mañana")),
+          counter: t(bi("Note", "Nota")),
+          messages: t(
+            bi(
+              [
+                "I will ship the whole product, not just my slice of it.",
+                "I will put AI where it removes work, not where it adds noise.",
+                "I will pick the boring, durable option and write down why.",
+                "I will answer the hard question before the meeting, not in it.",
+              ],
+              [
+                "Entregaré el producto completo, no solo mi parte.",
+                "Pondré IA donde quite trabajo, no donde agregue ruido.",
+                "Elegiré la opción aburrida y duradera, y escribiré por qué.",
+                "Responderé la pregunta difícil antes de la junta, no en ella.",
+              ],
+            ),
+          ),
+        }}
+        socialLinks={[
+          { label: "GitHub", href: profile.social.github },
+          { label: "LinkedIn", href: profile.social.linkedin },
+          { label: "Email", href: profile.social.email },
+        ]}
+        motion={{ cursor: { readLabel: t(bi("Open", "Abrir")) } }}
+      />
     </Screen>
   );
 }

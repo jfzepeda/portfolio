@@ -45,11 +45,6 @@ function CollectionSchema() {
 export default function HomePage() {
   return (
     <>
-      <div className="bg-orbs" aria-hidden>
-        <div className="orb orb-1" />
-        <div className="orb orb-2" />
-        <div className="orb orb-3" />
-      </div>
       <Nav />
       <main>
         <Hero />
