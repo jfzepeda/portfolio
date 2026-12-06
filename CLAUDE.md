@@ -60,6 +60,20 @@ bun run build && bun run start
   overrides if one is added.
 - `dotted-surface.tsx` (and the `three` dep) is no longer rendered.
 
+### Legal pages (`/sticky/politica`, `/sticky/terminos`)
+
+- StickyDesk (macOS app) privacy policy + terms. Source of truth is Markdown in
+  `src/content/sticky/{politica,terminos}.md` (Spanish only); edit the `.md`,
+  not the TSX. `src/lib/legal-md.tsx` is a dependency-free renderer for the
+  subset used (`#`/`##`, `-` lists, **bold**, URLs, `[placeholders]`);
+  `components/legal-page.tsx` reads the file at build time (static route).
+- Long-form pages: the 400svh contract applies to `/` only. Styles under
+  "LEGAL PAGES" in `globals.css`; header reuses `.nav.glass`.
+- The drafts still contain `[placeholders]` (rendered highlighted via
+  `.legal-todo`) and a "do not publish" notice. Routes are `noindex` and absent
+  from `sitemap.ts` until filled — then remove `robots` from both `page.tsx`,
+  delete the draft line in the `.md`, and add the URLs to the sitemap.
+
 ### Verifying UI changes
 
 Build, start, then check in a real browser (Playwright/Chromium is
