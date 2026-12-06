@@ -26,7 +26,9 @@ bun run build && bun run start
 - **Glass system** lives in `src/app/globals.css`: `.glass`, `.spot` (cursor
   sheen, fed by `<Spotlight/>`), `.lift`, `.chip`, `.btn`, `.more`. Colours are
   CSS variables; light theme overrides them under `[data-theme="light"]`.
-  Do not hardcode colours in components. Background is flat `var(--bg)` on
+  Do not hardcode colours in components. Accent is orange (`--accent` in `:root` /
+  `[data-theme="light"]`; light value tuned for ≥4.5:1 text contrast; also mirrored in
+  `src/app/icon.svg`). Card category hues (`--cat`) are separate; `web` (hue 45) sits close to it. Background is flat `var(--bg)` on
   `body` (the drifting "aura" gradient orbs were removed on request).
 - **Dialogs are native `<dialog>`** via `GlassDialog` + `openDialog(id)`;
   content stays in server-rendered HTML even while closed (SEO). Children must

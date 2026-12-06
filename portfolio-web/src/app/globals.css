@@ -26,8 +26,8 @@
   --glass-shadow: 0 18px 50px -18px rgb(0 0 0 / 0.7);
   --spot: rgb(255 255 255 / 0.12);
 
-  --accent: oklch(0.82 0.16 160);
-  --on-accent: #04120b;
+  --accent: oklch(0.78 0.165 58);
+  --on-accent: #1c0e02;
   --btn-bg: #eef2ef;
   --btn-fg: #07090c;
 
@@ -59,7 +59,7 @@
   --glass-shadow: 0 18px 44px -22px rgb(20 40 60 / 0.35);
   --spot: rgb(255 255 255 / 0.7);
 
-  --accent: oklch(0.5 0.13 155);
+  --accent: oklch(0.52 0.15 48);
   --on-accent: #ffffff;
   --btn-bg: #0d1512;
   --btn-fg: #f4f6f7;
