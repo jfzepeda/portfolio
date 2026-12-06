@@ -26,8 +26,8 @@
   --glass-shadow: 0 18px 50px -18px rgb(0 0 0 / 0.7);
   --spot: rgb(255 255 255 / 0.12);
 
-  --accent: oklch(0.82 0.16 160);
-  --on-accent: #04120b;
+  --accent: oklch(0.78 0.165 58);
+  --on-accent: #1c0e02;
   --btn-bg: #eef2ef;
   --btn-fg: #07090c;
 
@@ -59,7 +59,7 @@
   --glass-shadow: 0 18px 44px -22px rgb(20 40 60 / 0.35);
   --spot: rgb(255 255 255 / 0.7);
 
-  --accent: oklch(0.5 0.13 155);
+  --accent: oklch(0.52 0.15 48);
   --on-accent: #ffffff;
   --btn-bg: #0d1512;
   --btn-fg: #f4f6f7;
@@ -1927,3 +1927,121 @@ html .hero-elias .ea-hero {
   }
 }
 
+
+/* ============================================================================
+   LEGAL PAGES — /sticky/politica, /sticky/terminos (long-form, not a .screen;
+   the 400svh contract applies to the home page only)
+   ============================================================================ */
+
+.legal-bar {
+  gap: 16px;
+}
+.legal-bar .nav-link {
+  white-space: nowrap;
+}
+.legal {
+  padding: calc(var(--nav-h) + 56px) var(--pad) 96px;
+}
+.legal-article {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.legal-title {
+  margin-top: 14px;
+  font: 600 clamp(30px, 5vw, 52px) / 1.05 var(--font-display);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.legal-toc {
+  --r: 18px;
+  margin-top: 28px;
+  padding: 18px 22px;
+}
+.legal-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: s;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 6px 20px;
+}
+.legal-toc li {
+  counter-increment: s;
+  font-size: 14px;
+}
+.legal-toc li::before {
+  content: counter(s, decimal-leading-zero) " ";
+  font: 500 11px var(--font-mono);
+  color: var(--fg-3);
+  margin-right: 6px;
+}
+.legal-toc a {
+  color: var(--fg-2);
+  transition: color 200ms;
+}
+.legal-toc a:hover {
+  color: var(--fg);
+}
+.legal-body {
+  margin-top: 36px;
+  color: var(--fg-2);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.legal-body > * + * {
+  margin-top: 14px;
+}
+.legal-body h2 {
+  margin-top: 44px;
+  padding-top: 12px;
+  scroll-margin-top: calc(var(--nav-h) + 28px);
+  font: 600 clamp(20px, 2.6vw, 26px) / 1.2 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+.legal-body strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+.legal-body ul {
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.legal-body li + li {
+  margin-top: 8px;
+}
+.legal-body li::marker {
+  color: var(--accent);
+}
+.legal-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+/* first paragraph = draft notice */
+.legal-body > p:first-child {
+  padding: 12px 16px;
+  border: 1px solid var(--glass-border-hi);
+  border-radius: 14px;
+  background: var(--glass);
+  color: var(--fg);
+  font-size: 14px;
+}
+.legal-todo {
+  padding: 0 4px;
+  border-radius: 5px;
+  background: color-mix(in oklab, var(--accent) 20%, transparent);
+  color: var(--fg);
+}
+.legal-foot {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--glass-border);
+}
+@media (max-width: 760px) {
+  .legal-bar .nav-brand span {
+    display: none;
+  }
+}

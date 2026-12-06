@@ -26,7 +26,9 @@ bun run build && bun run start
 - **Glass system** lives in `src/app/globals.css`: `.glass`, `.spot` (cursor
   sheen, fed by `<Spotlight/>`), `.lift`, `.chip`, `.btn`, `.more`. Colours are
   CSS variables; light theme overrides them under `[data-theme="light"]`.
-  Do not hardcode colours in components. Background is flat `var(--bg)` on
+  Do not hardcode colours in components. Accent is orange (`--accent` in `:root` /
+  `[data-theme="light"]`; light value tuned for ≥4.5:1 text contrast; also mirrored in
+  `src/app/icon.svg`). Card category hues (`--cat`) are separate; `web` (hue 45) sits close to it. Background is flat `var(--bg)` on
   `body` (the drifting "aura" gradient orbs were removed on request).
 - **Dialogs are native `<dialog>`** via `GlassDialog` + `openDialog(id)`;
   content stays in server-rendered HTML even while closed (SEO). Children must
@@ -59,6 +61,20 @@ bun run build && bun run start
   transparent cut-out, cropped at the waist) and drop the `data-portrait="0"`
   overrides if one is added.
 - `dotted-surface.tsx` (and the `three` dep) is no longer rendered.
+
+### Legal pages (`/sticky/politica`, `/sticky/terminos`)
+
+- StickyDesk (macOS app) privacy policy + terms. Source of truth is Markdown in
+  `src/content/sticky/{politica,terminos}.md` (Spanish only); edit the `.md`,
+  not the TSX. `src/lib/legal-md.tsx` is a dependency-free renderer for the
+  subset used (`#`/`##`, `-` lists, **bold**, URLs, `[placeholders]`);
+  `components/legal-page.tsx` reads the file at build time (static route).
+- Long-form pages: the 400svh contract applies to `/` only. Styles under
+  "LEGAL PAGES" in `globals.css`; header reuses `.nav.glass`.
+- The drafts still contain `[placeholders]` (rendered highlighted via
+  `.legal-todo`) and a "do not publish" notice. Routes are `noindex` and absent
+  from `sitemap.ts` until filled — then remove `robots` from both `page.tsx`,
+  delete the draft line in the `.md`, and add the URLs to the sitemap.
 
 ### Verifying UI changes
 
