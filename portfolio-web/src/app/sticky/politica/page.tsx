@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <LegalPage slug="politica" />;
+  return <LegalPage app="sticky" slug="politica" />;
 }

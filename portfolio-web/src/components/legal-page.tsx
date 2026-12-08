@@ -6,14 +6,17 @@ import { parseLegalMarkdown } from "@/lib/legal-md";
 
 export type LegalSlug = "politica" | "terminos";
 
-const SIBLINGS: Record<LegalSlug, { href: string; label: string }> = {
-  politica: { href: "/sticky/terminos", label: "Términos y condiciones" },
-  terminos: { href: "/sticky/politica", label: "Política de privacidad" },
+// Key = folder in src/content/ and route prefix.
+const APPS = { sticky: "StickyDesk", overtree: "Overtree" };
+
+const SIBLINGS: Record<LegalSlug, { slug: LegalSlug; label: string }> = {
+  politica: { slug: "terminos", label: "Términos y condiciones" },
+  terminos: { slug: "politica", label: "Política de privacidad" },
 };
 
 // Server component: reads the Markdown at build time (route is fully static).
-export function LegalPage({ slug }: { slug: LegalSlug }) {
-  const md = readFileSync(join(process.cwd(), "src/content/sticky", `${slug}.md`), "utf8");
+export function LegalPage({ app, slug }: { app: keyof typeof APPS; slug: LegalSlug }) {
+  const md = readFileSync(join(process.cwd(), "src/content", app, `${slug}.md`), "utf8");
   const { title, toc, body } = parseLegalMarkdown(md);
   const sibling = SIBLINGS[slug];
 
@@ -22,7 +25,7 @@ export function LegalPage({ slug }: { slug: LegalSlug }) {
       <LegalHeader />
       <main id="top" className="legal" lang="es">
         <article className="legal-article">
-          <p className="kicker">StickyDesk</p>
+          <p className="kicker">{APPS[app]}</p>
           <h1 className="legal-title">{title}</h1>
 
           <nav className="legal-toc glass" aria-label="Contenido">
@@ -38,7 +41,7 @@ export function LegalPage({ slug }: { slug: LegalSlug }) {
           <div className="legal-body">{body}</div>
 
           <footer className="legal-foot">
-            <Link href={sibling.href} className="btn btn-sm">
+            <Link href={`/${app}/${sibling.slug}`} className="btn btn-sm">
               {sibling.label} <span className="arr">→</span>
             </Link>
           </footer>
