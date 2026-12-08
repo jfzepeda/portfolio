@@ -11,5 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/#contact`, lastModified: today, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/overtree/politica`, lastModified: "2026-12-08", changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/overtree/terminos`, lastModified: "2026-12-08", changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/atril/politica`, lastModified: "2026-12-08", changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/atril/terminos`, lastModified: "2026-12-08", changeFrequency: "yearly", priority: 0.3 },
   ];
 }

@@ -62,16 +62,16 @@ bun run build && bun run start
   overrides if one is added.
 - `dotted-surface.tsx` (and the `three` dep) is no longer rendered.
 
-### Legal pages (`/{sticky,overtree}/{politica,terminos}`)
+### Legal pages (`/{sticky,overtree,atril}/{politica,terminos}`)
 
-- Privacy policy + terms of the macOS apps StickyDesk and Overtree. Source of truth is Markdown in
-  `src/content/{sticky,overtree}/{politica,terminos}.md` (Spanish only); edit the `.md`,
+- Privacy policy + terms of the macOS apps StickyDesk and Overtree, and of Atril (iPhone + Mac). Source of truth is Markdown in
+  `src/content/{sticky,overtree,atril}/{politica,terminos}.md` (Spanish only); edit the `.md`,
   not the TSX. `src/lib/legal-md.tsx` is a dependency-free renderer for the
-  subset used (`#`/`##`, `-` lists, **bold**, URLs, `[placeholders]`);
+  subset used (`#`/`##`, `-` lists, **bold**, URLs, `[text](url)` links, `[placeholders]`);
   `components/legal-page.tsx` reads the file at build time (static route).
 - Long-form pages: the 400svh contract applies to `/` only. Styles under
   "LEGAL PAGES" in `globals.css`; header reuses `.nav.glass`.
-- Overtree's are complete and public: the App Store listing links to them, so keep their URLs.
+- Overtree's and Atril's are complete and public. App Store listings link to Overtree's, so keep their URLs.
 - The StickyDesk drafts still contain `[placeholders]` (rendered highlighted via
   `.legal-todo`) and a "do not publish" notice. Routes are `noindex` and absent
   from `sitemap.ts` until filled — then remove `robots` from both `page.tsx`,

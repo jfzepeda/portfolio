@@ -2,16 +2,25 @@ import { Fragment, type ReactNode } from "react";
 
 // Minimal Markdown renderer for the legal documents in src/content/.
 // Supports exactly what those files use: `#`/`##` headings, `-` lists,
-// paragraphs, trailing-double-space line breaks, **bold**, bare URLs and
-// [placeholders] (highlighted so unfinished fields are impossible to miss).
+// paragraphs, trailing-double-space line breaks, **bold**, bare URLs,
+// [text](https/mailto) links and [placeholders] (highlighted so unfinished fields are impossible to miss).
 // Everything is emitted as React elements — no HTML injection.
 
-const INLINE = /(\*\*[^*]+\*\*|https?:\/\/[^\s)]+|\[[^\]]+\])/g;
+const INLINE = /(\*\*[^*]+\*\*|\[[^\]]+\]\((?:https?:\/\/|mailto:)[^\s)]+\)|https?:\/\/[^\s)]+|\[[^\]]+\])/g;
 
 function inline(text: string): ReactNode[] {
   return text.split(INLINE).map((part, i) => {
     if (!part) return null;
     if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    const link = part.match(/^\[([^\]]+)\]\((.+)\)$/);
+    if (link) {
+      const external = link[2].startsWith("http");
+      return (
+        <a key={i} href={link[2]} {...(external && { target: "_blank", rel: "noopener noreferrer" })}>
+          {link[1]}
+        </a>
+      );
+    }
     if (part.startsWith("http")) {
       const url = part.replace(/[.,;]+$/, "");
       const tail = part.slice(url.length);

@@ -7,7 +7,7 @@ import { parseLegalMarkdown } from "@/lib/legal-md";
 export type LegalSlug = "politica" | "terminos";
 
 // Key = folder in src/content/ and route prefix.
-const APPS = { sticky: "StickyDesk", overtree: "Overtree" };
+const APPS = { sticky: "StickyDesk", overtree: "Overtree", atril: "Atril" };
 
 const SIBLINGS: Record<LegalSlug, { slug: LegalSlug; label: string }> = {
   politica: { slug: "terminos", label: "Términos y condiciones" },
